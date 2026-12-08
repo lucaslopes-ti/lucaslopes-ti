@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290" role="img" aria-label="Stack diagram: five domains around Lucas Lopes">
+<defs><style>
+  @keyframes fade { from { opacity: 0 } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  @keyframes grow { from { width: 0 } }
+  @keyframes seg { from { stroke-dasharray: 0 999 } }
+  @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+  @keyframes dash { to { stroke-dashoffset: -48 } }
+  @keyframes scan { to { transform: translateX(609px) } }
+  .fade { animation: fade .9s ease both }
+  .fade2 { animation: fade .9s ease .3s both }
+  .draw { animation: draw 1.6s ease .2s both }
+  .bar { animation: grow 1s cubic-bezier(.2,.7,.2,1) both }
+  .seg { animation: seg 1.2s ease both }
+  .pulse { animation: pulse 3s ease-in-out infinite }
+  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear infinite }
+  .scan { animation: scan 7s linear infinite }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style></defs>
+<rect width="760" height="290" rx="12" fill="#f3f2ec"/>
+<rect x="0.5" y="0.5" width="759" height="289" rx="11.5" fill="none" stroke="#d3d3c9"/>
+<g fill="none" stroke="#d3d3c9" stroke-width="1.2"><path d="M380 116 V85"/><path d="M430 137 C470 137 480 118 518 118"/><path d="M415 174 C450 180 490 191 527 191"/><path d="M345 174 C310 180 270 191 233 191"/><path d="M330 137 C300 137 280 118 242 118"/></g><g fill="none" stroke="#1d6b49" stroke-width="1.6" stroke-linecap="round"><path class="dash" style="animation-delay:0.00s" d="M380 116 V85"/><path class="dash" style="animation-delay:0.30s" d="M430 137 C470 137 480 118 518 118"/><path class="dash" style="animation-delay:0.60s" d="M415 174 C450 180 490 191 527 191"/><path class="dash" style="animation-delay:0.90s" d="M345 174 C310 180 270 191 233 191"/><path class="dash" style="animation-delay:1.20s" d="M330 137 C300 137 280 118 242 118"/></g><g class="fade" style="animation-delay:0.30s">
+  <rect x="280" y="15" width="200" height="74" rx="9" fill="#faf9f4" stroke="#d3d3c9"/>
+  <circle class="pulse" style="animation-delay:0.00s" cx="296" cy="31" r="3.5" fill="#1d6b49"/>
+  <text x="464" y="35" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#5c625f">U1</text>
+  <text x="296" y="59" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#15181b">Data &amp; Cloud</text>
+  <text x="296" y="82" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#5c625f">Python Â· AWS</text>
+</g><g class="fade" style="animation-delay:0.42s">
+  <rect x="518" y="81" width="200" height="74" rx="9" fill="#faf9f4" stroke="#d3d3c9"/>
+  <circle class="pulse" style="animation-delay:0.40s" cx="534" cy="97" r="3.5" fill="#1d6b49"/>
+  <text x="702" y="101" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#5c625f">U2</text>
+  <text x="534" y="125" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#15181b">Web</text>
+  <text x="534" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#5c625f">Vue Â· Firebase</text>
+</g><g class="fade" style="animation-delay:0.54s">
+  <rect x="427" y="187" width="200" height="74" rx="9" fill="#faf9f4" stroke="#d3d3c9"/>
+  <circle class="pulse" style="animation-delay:0.80s" cx="443" cy="203" r="3.5" fill="#1d6b49"/>
+  <text x="611" y="207" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#5c625f">U3</text>
+  <text x="443" y="231" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#15181b">Languages</text>
+  <text x="443" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#5c625f">C# Â· Java Â· C</text>
+</g><g class="fade" style="animation-delay:0.66s">
+  <rect x="133" y="187" width="200" height="74" rx="9" fill="#faf9f4" stroke="#d3d3c9"/>
+  <circle class="pulse" style="animation-delay:1.20s" cx="149" cy="203" r="3.5" fill="#1d6b49"/>
+  <text x="317" y="207" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#5c625f">U4</text>
+  <text x="149" y="231" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#15181b">Hardware</text>
+  <text x="149" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#5c625f">IoT Â· ESP32 Â· Linux</text>
+</g><g class="fade" style="animation-delay:0.78s">
+  <rect x="42" y="81" width="200" height="74" rx="9" fill="#faf9f4" stroke="#d3d3c9"/>
+  <circle class="pulse" style="animation-delay:1.60s" cx="58" cy="97" r="3.5" fill="#1d6b49"/>
+  <text x="226" y="101" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#5c625f">U5</text>
+  <text x="58" y="125" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#15181b">Games</text>
+  <text x="58" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#5c625f">Godot Â· Unity</text>
+</g><g class="fade" style="animation-delay:.1s">
+  <rect x="330" y="116" width="100" height="58" rx="9" fill="#e2ede6" stroke="#1d6b49"/>
+  <text x="380" y="146" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#15181b">LL</text>
+  <text x="380" y="163" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1" fill="#5c625f">STACK</text>
+</g>
+</svg>
