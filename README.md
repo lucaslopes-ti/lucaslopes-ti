@@ -1,4 +1,4 @@
-﻿<picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
   <img alt="Lucas Lopes, data engineer, researcher and CODA" src="./assets/banner-light.svg" width="100%">
