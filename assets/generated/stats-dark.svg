@@ -7,6 +7,7 @@
   @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
   @keyframes dash { to { stroke-dashoffset: -48 } }
   @keyframes scan { to { transform: translateX(609px) } }
+  @keyframes orbit { to { transform: rotate(360deg) } }
   .fade { animation: fade .9s ease both }
   .fade2 { animation: fade .9s ease .3s both }
   .draw { animation: draw 1.6s ease .2s both }
@@ -15,6 +16,7 @@
   .pulse { animation: pulse 3s ease-in-out infinite }
   .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear infinite }
   .scan { animation: scan 7s linear infinite }
+  .orbit { animation: orbit 14s linear infinite }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 </style></defs>
 <rect width="760" height="246" rx="12" fill="#101411"/>

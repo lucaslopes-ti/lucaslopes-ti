@@ -32,6 +32,7 @@ const MOTION = `
   @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
   @keyframes dash { to { stroke-dashoffset: -48 } }
   @keyframes scan { to { transform: translateX(609px) } }
+  @keyframes orbit { to { transform: rotate(360deg) } }
   .fade { animation: fade .9s ease both }
   .fade2 { animation: fade .9s ease .3s both }
   .draw { animation: draw 1.6s ease .2s both }
@@ -40,6 +41,7 @@ const MOTION = `
   .pulse { animation: pulse 3s ease-in-out infinite }
   .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear infinite }
   .scan { animation: scan 7s linear infinite }
+  .orbit { animation: orbit 14s linear infinite }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 `;
 
@@ -185,6 +187,7 @@ function languagesSvg(p) {
     donut += `<circle class="seg" style="animation-delay:${(i * 0.12).toFixed(2)}s" cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${color}" stroke-width="${thickness}" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${esc(name)}: ${pct(size / total)}</title></circle>`;
     offset += length;
   });
+  donut += `<circle class="orbit" style="transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${radius + 18}" fill="none" stroke="${p.accent}" stroke-width="1.5" stroke-dasharray="14 513" opacity=".55"/>`;
   donut += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="${SANS}" font-size="32" font-weight="700" fill="${p.ink}">${data.languages.length}</text>
 <text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">languages</text>
 <text x="${cx}" y="${cy + 120}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">public code</text>`;
