@@ -13,10 +13,10 @@
   .draw { animation: draw 1.6s ease .2s both }
   .bar { animation: grow 1s cubic-bezier(.2,.7,.2,1) both }
   .seg { animation: seg 1.2s ease both }
-  .pulse { animation: pulse 3s ease-in-out infinite }
-  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear infinite }
-  .scan { animation: scan 7s linear infinite }
-  .orbit { animation: orbit 14s linear infinite }
+  .pulse { animation: pulse 3s ease-in-out 2 }
+  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear 2 }
+  .scan { animation: scan 3.5s linear 2 }
+  .orbit { animation: orbit 4s linear 1 }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 </style></defs>
 <rect width="760" height="290" rx="12" fill="#101411"/>
@@ -26,31 +26,31 @@
   <circle class="pulse" style="animation-delay:0.00s" cx="296" cy="31" r="3.5" fill="#7fc7a3"/>
   <text x="464" y="35" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#a7ada7">U1</text>
   <text x="296" y="59" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecebe4">Data &amp; Cloud</text>
-  <text x="296" y="82" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Python Â· AWS</text>
+  <text x="296" y="82" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Python · AWS</text>
 </g><g class="fade" style="animation-delay:0.42s">
   <rect x="518" y="81" width="200" height="74" rx="9" fill="#151a16" stroke="#303833"/>
   <circle class="pulse" style="animation-delay:0.40s" cx="534" cy="97" r="3.5" fill="#7fc7a3"/>
   <text x="702" y="101" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#a7ada7">U2</text>
   <text x="534" y="125" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecebe4">Web</text>
-  <text x="534" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Vue Â· Firebase</text>
+  <text x="534" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Vue · Firebase</text>
 </g><g class="fade" style="animation-delay:0.54s">
   <rect x="427" y="187" width="200" height="74" rx="9" fill="#151a16" stroke="#303833"/>
   <circle class="pulse" style="animation-delay:0.80s" cx="443" cy="203" r="3.5" fill="#7fc7a3"/>
   <text x="611" y="207" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#a7ada7">U3</text>
   <text x="443" y="231" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecebe4">Languages</text>
-  <text x="443" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">C# Â· Java Â· C</text>
+  <text x="443" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">C# · Java · C</text>
 </g><g class="fade" style="animation-delay:0.66s">
   <rect x="133" y="187" width="200" height="74" rx="9" fill="#151a16" stroke="#303833"/>
   <circle class="pulse" style="animation-delay:1.20s" cx="149" cy="203" r="3.5" fill="#7fc7a3"/>
   <text x="317" y="207" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#a7ada7">U4</text>
   <text x="149" y="231" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecebe4">Hardware</text>
-  <text x="149" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">IoT Â· ESP32 Â· Linux</text>
+  <text x="149" y="254" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">IoT · ESP32 · Linux</text>
 </g><g class="fade" style="animation-delay:0.78s">
   <rect x="42" y="81" width="200" height="74" rx="9" fill="#151a16" stroke="#303833"/>
   <circle class="pulse" style="animation-delay:1.60s" cx="58" cy="97" r="3.5" fill="#7fc7a3"/>
   <text x="226" y="101" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" letter-spacing="0.8" fill="#a7ada7">U5</text>
   <text x="58" y="125" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#ecebe4">Games</text>
-  <text x="58" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Godot Â· Unity</text>
+  <text x="58" y="148" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="16" fill="#a7ada7">Godot · Unity</text>
 </g><g class="fade" style="animation-delay:.1s">
   <rect x="330" y="116" width="100" height="58" rx="9" fill="#1c2a22" stroke="#7fc7a3"/>
   <text x="380" y="146" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#ecebe4">LL</text>

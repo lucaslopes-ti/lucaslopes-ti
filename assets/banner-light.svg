@@ -7,12 +7,12 @@
     @keyframes rise { from { opacity: 0 } to { opacity: 1 } }
     @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
     @keyframes dash { to { stroke-dashoffset: -64 } }
-    @keyframes blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: 0 } }
+    @keyframes blink { 0%, 49% { opacity: 1 } 50%, 99% { opacity: 0 } 100% { opacity: 1 } }
     .rise { opacity: 0; animation: rise .9s ease forwards }
     .d1 { animation-delay: .1s } .d2 { animation-delay: .35s } .d3 { animation-delay: .6s } .d4 { animation-delay: .85s }
-    .trace { stroke-dasharray: 4 12; animation: dash 2.2s linear infinite }
+    .trace { stroke-dasharray: 4 12; animation: dash 2.2s linear 2 }
     .led { animation: pulse 2.6s ease-in-out infinite }
-    .cursor { animation: blink 1.1s steps(1) infinite }
+    .cursor { animation: blink 1.1s steps(1) 3 }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important }
       .rise { opacity: 1 }

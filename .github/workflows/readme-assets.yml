@@ -29,6 +29,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: check utf-8
+        run: |
+          if grep -In '[ÃÂ]' README.md .github/scripts/readme-assets.mjs $(find assets -name '*.svg'); then
+            echo "::error::mojibake found in generated text"
+            exit 1
+          fi
+
       - name: commit updated figures
         run: |
           git config user.name "github-actions[bot]"

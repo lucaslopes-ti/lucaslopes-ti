@@ -16,11 +16,11 @@ const W = 760;
 const THEMES = {
   light: {
     bg: "#f3f2ec", panel: "#faf9f4", ink: "#15181b", muted: "#5c625f", rule: "#d3d3c9",
-    accent: "#1d6b49", accentSoft: "#e2ede6", track: "#e5e3d9",
+    accent: "#1d6b49", accentSoft: "#e2ede6", track: "#e5e3d9", dark: false,
   },
   dark: {
     bg: "#101411", panel: "#151a16", ink: "#ecebe4", muted: "#a7ada7", rule: "#303833",
-    accent: "#7fc7a3", accentSoft: "#1c2a22", track: "#232a25",
+    accent: "#7fc7a3", accentSoft: "#1c2a22", track: "#232a25", dark: true,
   },
 };
 
@@ -38,10 +38,10 @@ const MOTION = `
   .draw { animation: draw 1.6s ease .2s both }
   .bar { animation: grow 1s cubic-bezier(.2,.7,.2,1) both }
   .seg { animation: seg 1.2s ease both }
-  .pulse { animation: pulse 3s ease-in-out infinite }
-  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear infinite }
-  .scan { animation: scan 7s linear infinite }
-  .orbit { animation: orbit 14s linear infinite }
+  .pulse { animation: pulse 3s ease-in-out 2 }
+  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear 2 }
+  .scan { animation: scan 3.5s linear 2 }
+  .orbit { animation: orbit 4s linear 1 }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
 `;
 
@@ -111,6 +111,7 @@ const data = {
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = (value) => value.toLocaleString("en-US");
 const pct = (ratio) => (ratio * 100).toFixed(1) + "%";
+const langColor = (name, item, p) => (p.dark && name === "C" ? "#9CA3AF" : item.color || p.muted);
 
 function frame(height, p, label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">
@@ -165,7 +166,7 @@ function statsSvg(p) {
 <text x="${x}" y="${120 + y}" font-family="${MONO}" font-size="24" fill="${p.ink}">${esc(label)}</text>`;
   });
   body += `<line x1="390" y1="30" x2="390" y2="216" stroke="${p.rule}"/>`;
-  body += `<text x="416" y="48" font-family="${MONO}" font-size="21" fill="${p.muted}">contributions Â· last year</text>`;
+  body += `<text x="416" y="48" font-family="${MONO}" font-size="21" fill="${p.muted}">contributions \u00B7 last year</text>`;
   body += sparkline(p, 416, 72, 320, 104);
   body += `<text x="416" y="204" font-family="${MONO}" font-size="19" fill="${p.muted}">52w</text>
 <text x="736" y="204" text-anchor="end" font-family="${MONO}" font-size="19" fill="${p.muted}">now</text>`;
@@ -177,7 +178,7 @@ function languagesSvg(p) {
   const total = data.languages.reduce((sum, [, item]) => sum + item.size, 0);
   const top = data.languages.slice(0, 6);
   const other = total - top.reduce((sum, [, item]) => sum + item.size, 0);
-  const slices = [...top.map(([name, item]) => [name, item.size, item.color || p.muted]), ["Other", other, p.rule]];
+  const slices = [...top.map(([name, item]) => [name, item.size, langColor(name, item, p)]), ["Other", other, p.rule]];
   const cx = 126, cy = 146, radius = 66, thickness = 22;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
@@ -195,10 +196,10 @@ function languagesSvg(p) {
   let bars = "";
   top.forEach(([name, item], i) => {
     const y = 58 + i * 34;
-    const width = Math.max(6, (item.size / top[0][1].size) * 232);
+    const width = Math.max(6, (item.size / top[0][1].size) * 210);
     bars += `<text x="272" y="${y + 5}" font-family="${MONO}" font-size="28" fill="${p.ink}">${esc(name)}</text>
-<rect x="404" y="${y - 9}" width="232" height="12" rx="6" fill="${p.track}"/>
-<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="404" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${item.color || p.accent}"/>
+<rect x="442" y="${y - 9}" width="210" height="12" rx="6" fill="${p.track}"/>
+<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p)}"/>
 <text x="736" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="23" fill="${p.muted}">${pct(item.size / total)}</text>`;
   });
   const label = `Languages by code volume in public repositories: ${top.map(([name]) => name).join(", ")}`;
@@ -212,18 +213,19 @@ function activitySvg(p) {
   const y0 = 62;
   const opacities = [0, 0.25, 0.45, 0.7, 1];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  let lastMonth = -1;
-  let lastLabelX = -100;
+  const gridRight = x0 + 52 * step + cell;
+  const candidates = [];
   let body = `<g class="scan" style="transform:translateX(0)"><rect x="${x0}" y="${y0}" width="18" height="${7 * step - 2}" fill="${p.accent}" opacity=".10"/></g>`;
   data.weeks.forEach((days, week) => {
     const firstDay = days[0];
     if (firstDay) {
       const month = Number(firstDay.date.slice(5, 7)) - 1;
-      const x = Math.min(x0 + week * step, W - 34);
-      if (month !== lastMonth && x - lastLabelX > 40) {
-        body += `<text x="${x}" y="${y0 - 14}" font-family="${MONO}" font-size="24" fill="${p.muted}">${months[month]}</text>`;
-        lastMonth = month;
-        lastLabelX = x;
+      if (candidates[candidates.length - 1]?.month !== month) {
+        const est = months[month].length * 14.4;
+        let start = x0 + week * step;
+        let end = start + est;
+        if (end > gridRight - 8) { end = gridRight - 8; start = end - est; }
+        candidates.push({ month, start, end });
       }
     }
     days.forEach((day, row) => {
@@ -234,6 +236,18 @@ function activitySvg(p) {
       body += `<rect${peak} x="${(x0 + week * step).toFixed(1)}" y="${y0 + row * step}" width="${cell}" height="${cell}" rx="2" fill="${fill}" opacity="${opacity}"><title>${esc(day.date)}: ${day.contributionCount}</title></rect>`;
     });
   });
+  const kept = [];
+  let nextStart = Infinity;
+  for (let i = candidates.length - 1; i >= 0; i--) {
+    const candidate = candidates[i];
+    if (candidate.end + 8 <= nextStart) {
+      kept.push(candidate);
+      nextStart = candidate.start;
+    }
+  }
+  for (const candidate of kept.reverse()) {
+    body += `<text x="${candidate.start.toFixed(1)}" y="${y0 - 14}" font-family="${MONO}" font-size="24" fill="${p.muted}">${months[candidate.month]}</text>`;
+  }
   [[1, "Mon"], [3, "Wed"], [5, "Fri"]].forEach(([row, label]) => {
     body += `<text x="${x0 - 10}" y="${y0 + row * step + 7}" text-anchor="end" font-family="${MONO}" font-size="18" fill="${p.muted}">${label}</text>`;
   });
@@ -249,11 +263,11 @@ function activitySvg(p) {
 
 function stackSvg(p) {
   const nodes = [
-    { x: 380, y: 52, id: "U1", title: "Data & Cloud", sub: "Python Â· AWS" },
-    { x: 618, y: 118, id: "U2", title: "Web", sub: "Vue Â· Firebase" },
-    { x: 527, y: 224, id: "U3", title: "Languages", sub: "C# Â· Java Â· C" },
-    { x: 233, y: 224, id: "U4", title: "Hardware", sub: "IoT Â· ESP32 Â· Linux" },
-    { x: 142, y: 118, id: "U5", title: "Games", sub: "Godot Â· Unity" },
+    { x: 380, y: 52, id: "U1", title: "Data & Cloud", sub: "Python \u00B7 AWS" },
+    { x: 618, y: 118, id: "U2", title: "Web", sub: "Vue \u00B7 Firebase" },
+    { x: 527, y: 224, id: "U3", title: "Languages", sub: "C# \u00B7 Java \u00B7 C" },
+    { x: 233, y: 224, id: "U4", title: "Hardware", sub: "IoT \u00B7 ESP32 \u00B7 Linux" },
+    { x: 142, y: 118, id: "U5", title: "Games", sub: "Godot \u00B7 Unity" },
   ];
   const traces = [
     "M380 116 V85",
@@ -305,4 +319,5 @@ for (const [file, alt] of Object.entries(alts)) {
 writeFileSync(readmePath, readme, "utf8");
 
 console.log(`figures generated from public data: ${data.repos} repos, ${data.stars} stars, ${nf(data.contributions)} contributions`);
+
 
