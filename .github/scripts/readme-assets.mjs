@@ -110,8 +110,8 @@ function statsSvg(p) {
     const x = i % 2 === 0 ? 30 : 330;
     const y = i < 2 ? 0 : 98;
     body += `<text x="${x}" y="${76 + y}" font-family="${SANS}" font-size="42" font-weight="700" letter-spacing="-1" fill="${p.ink}">${esc(value)}</text>
-<text x="${x}" y="${103 + y}" font-family="${MONO}" font-size="18" fill="${p.ink}">${esc(label)}</text>
-<text x="${x}" y="${122 + y}" font-family="${MONO}" font-size="15" fill="${p.muted}">${esc(note)}</text>`;
+<text x="${x}" y="${103 + y}" font-family="${MONO}" font-size="20" fill="${p.ink}">${esc(label)}</text>
+<text x="${x}" y="${122 + y}" font-family="${MONO}" font-size="17" fill="${p.muted}">${esc(note)}</text>`;
   });
   const label = `GitHub: ${nf(data.contributions)} contributions in the last year, ${nf(data.repos)} public repositories, ${nf(data.followers)} followers and ${nf(data.stars)} stars on public repositories`;
   return frame(246, p, label, body);
@@ -126,10 +126,10 @@ function languagesSvg(p) {
   top.forEach(([name, item], i) => {
     const y = 52 + i * 33;
     const width = Math.max(6, (item.size / max) * 300);
-    body += `<text x="30" y="${y + 5}" font-family="${MONO}" font-size="18" fill="${p.ink}">${esc(name)}</text>
+    body += `<text x="30" y="${y + 5}" font-family="${MONO}" font-size="20" fill="${p.ink}">${esc(name)}</text>
 <rect x="210" y="${y - 9}" width="300" height="12" rx="6" fill="${p.track}"/>
 <rect x="210" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${p.accent}"/>
-<text x="590" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="16" fill="${p.muted}">${pct(item.size / total)}</text>`;
+<text x="590" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="18" fill="${p.muted}">${pct(item.size / total)}</text>`;
   });
   const label = `Languages by code volume in public repositories: ${top.map(([name]) => name).join(", ")}`;
   return frame(48 + top.length * 33, p, label, body);
@@ -149,9 +149,9 @@ function activitySvg(p) {
     const firstDay = days[0];
     if (firstDay) {
       const month = Number(firstDay.date.slice(5, 7)) - 1;
-      const x = x0 + week * step;
-      if (month !== lastMonth && x - lastLabelX > 28) {
-        body += `<text x="${x}" y="${y0 - 12}" font-family="${MONO}" font-size="14" fill="${p.muted}">${months[month]}</text>`;
+      const x = Math.min(x0 + week * step, W - 40);
+      if (month !== lastMonth && x - lastLabelX > 40) {
+        body += `<text x="${x}" y="${y0 - 12}" font-family="${MONO}" font-size="18" fill="${p.muted}">${months[month]}</text>`;
         lastMonth = month;
         lastLabelX = x;
       }
@@ -163,14 +163,14 @@ function activitySvg(p) {
     });
   });
   [[1, "Mon"], [3, "Wed"], [5, "Fri"]].forEach(([row, label]) => {
-    body += `<text x="${x0 - 10}" y="${y0 + row * step + 7}" text-anchor="end" font-family="${MONO}" font-size="14" fill="${p.muted}">${label}</text>`;
+    body += `<text x="${x0 - 10}" y="${y0 + row * step + 7}" text-anchor="end" font-family="${MONO}" font-size="16" fill="${p.muted}">${label}</text>`;
   });
   const legendY = y0 + 7 * step + 24;
-  body += `<text x="${x0}" y="${legendY}" font-family="${MONO}" font-size="14" fill="${p.muted}">less</text>`;
+  body += `<text x="${x0}" y="${legendY}" font-family="${MONO}" font-size="18" fill="${p.muted}">less</text>`;
   opacities.forEach((opacity, level) => {
-    body += `<rect x="${x0 + 46 + level * 18}" y="${legendY - 11}" width="12" height="12" rx="2" fill="${level === 0 ? p.track : p.accent}" opacity="${level === 0 ? 1 : opacity}"/>`;
+    body += `<rect x="${x0 + 60 + level * 18}" y="${legendY - 11}" width="12" height="12" rx="2" fill="${level === 0 ? p.track : p.accent}" opacity="${level === 0 ? 1 : opacity}"/>`;
   });
-  body += `<text x="${x0 + 46 + 5 * 18 + 6}" y="${legendY}" font-family="${MONO}" font-size="14" fill="${p.muted}">more</text>`;
+  body += `<text x="${x0 + 60 + 5 * 18 + 8}" y="${legendY}" font-family="${MONO}" font-size="18" fill="${p.muted}">more</text>`;
   const label = `GitHub activity in the last year: ${nf(data.contributions)} contributions`;
   return frame(190, p, label, body);
 }
