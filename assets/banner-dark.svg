@@ -1,31 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Lucas Lopes, Software and Data Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-label="Lucas Lopes, data engineer, researcher and CODA">
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B0F1A"/><stop offset="1" stop-color="#111827"/></linearGradient>
-  <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
-  <radialGradient id="glow" cx="0.85" cy="0.2" r="0.6"><stop offset="0" stop-color="#818CF8" stop-opacity="0.18"/><stop offset="1" stop-color="#818CF8" stop-opacity="0"/></radialGradient>
-  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#1F2937" stroke-width="1"/></pattern>
-  <linearGradient id="fadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.9"/></linearGradient>
-  <mask id="m"><rect width="1200" height="320" fill="url(#fadeR)"/></mask>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#303833"/></pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="dotsMask"><rect x="360" y="0" width="400" height="320" fill="url(#fade)"/></mask>
   <style>
-    .pulse{animation:p 2.4s ease-in-out infinite}
-    @keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
+    @keyframes rise { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
+    @keyframes dash { to { stroke-dashoffset: -64 } }
+    @keyframes blink { 0%, 49% { opacity: 1 } 50%, 99% { opacity: 0 } 100% { opacity: 1 } }
+    .rise { opacity: 0; animation: rise .9s ease forwards }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .35s } .d3 { animation-delay: .6s } .d4 { animation-delay: .85s }
+    .trace { stroke-dasharray: 4 12; animation: dash 2.2s linear 2 }
+    .led { animation: pulse 2.6s ease-in-out infinite }
+    .cursor { animation: blink 1.1s steps(1) 3 }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important }
+      .rise { opacity: 1 }
+    }
   </style>
 </defs>
-<rect width="1200" height="320" rx="18" fill="url(#bg)"/>
-<rect width="1200" height="320" rx="18" fill="url(#grid)" mask="url(#m)"/>
-<rect width="1200" height="320" rx="18" fill="url(#glow)"/>
-<g>
-  <circle class="pulse" cx="72" cy="60" r="5" fill="#22C55E"/>
-  <text x="86" y="65" font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="1" fill="#9CA3AF">OPEN TO FREELANCE &amp; REMOTE WORK</text>
+<rect width="760" height="320" rx="14" fill="#101411"/>
+<rect x="0.5" y="0.5" width="759" height="319" rx="13.5" fill="none" stroke="#303833"/>
+<rect x="360" y="0" width="400" height="320" fill="url(#dots)" mask="url(#dotsMask)"/>
+
+<g class="rise d1">
+  <text x="40" y="108" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.8" fill="#ecebe4">Lucas Lopes</text>
 </g>
-<g>
-  <text x="62" y="136" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5" fill="#F9FAFB">Lucas Lopes</text>
-  <rect x="64" y="174" width="72" height="4" rx="2" fill="url(#ac)"/>
-  <text x="152" y="181" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#9CA3AF">Computer Engineer  ·  Software &amp; Data  ·  Full-Stack</text>
-  <text x="64" y="216" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" fill="#9CA3AF">Building technology that speaks every language, including Libras.</text>
+<g class="rise d2">
+  <rect x="42" y="128" width="52" height="3" rx="1.5" fill="#7fc7a3"/>
+  <text x="42" y="166" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="28" fill="#a7ada7">Data engineer · Researcher · CODA</text>
+  <text x="42" y="198" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="24" fill="#a7ada7">MG, Brazil · first language: Libras</text>
 </g>
-<g><rect x="64" y="242" width="85" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="106.5" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">Next.js</text></g><g><rect x="159" y="242" width="77" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="197.5" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">Python</text></g><g><rect x="246" y="242" width="93" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="292.5" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">Supabase</text></g><g><rect x="349" y="242" width="52" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="375.0" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">AWS</text></g><g><rect x="411" y="242" width="142" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="482.0" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">Data Pipelines</text></g><g><rect x="563" y="242" width="178" height="30" rx="15" fill="#111827" stroke="#1F2937"/><text x="652.0" y="262" text-anchor="middle" font-family="-apple-system, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#D1D5DB">Libras &amp; Accessibility</text></g>
-<g font-family="'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13" fill="#9CA3AF" opacity=".9">
-  <text x="1136" y="65" text-anchor="end">github.com/lucaslopes-ti</text>
+<g class="rise d3">
+  <text x="42" y="228" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="21" fill="#a7ada7">lucaslopes.engineer</text>
+  <rect class="cursor" x="272" y="214" width="2" height="20" fill="#7fc7a3"/>
+</g>
+
+<g class="rise d4" aria-hidden="true">
+  <line x1="40" y1="252" x2="720" y2="252" stroke="#303833" stroke-width="1.2"/>
+  <path class="trace" d="M 40 252 H 720" stroke="#7fc7a3" stroke-width="1.6"/>
+  <g fill="#1c2a22" stroke="#303833" stroke-width="1">
+    <rect x="626" y="26" width="12" height="6" rx="1"/><rect x="646" y="26" width="12" height="6" rx="1"/><rect x="666" y="26" width="12" height="6" rx="1"/><rect x="686" y="26" width="12" height="6" rx="1"/>
+    <rect x="626" y="96" width="12" height="6" rx="1"/><rect x="646" y="96" width="12" height="6" rx="1"/><rect x="666" y="96" width="12" height="6" rx="1"/><rect x="686" y="96" width="12" height="6" rx="1"/>
+  </g>
+  <rect x="620" y="32" width="90" height="64" rx="5" fill="#1c2a22" stroke="#7fc7a3"/>
+  <text x="665" y="60" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" font-weight="600" fill="#ecebe4">LL</text>
+  <text x="665" y="78" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#a7ada7">2026</text>
+  <path d="M 665 96 V 252" stroke="#303833" stroke-width="1.2"/>
+  <path class="trace" d="M 665 96 V 252" stroke="#7fc7a3" stroke-width="1.6"/>
+  
+    <g>
+      <path d="M 76 252 V 263" stroke="#303833" stroke-width="1.2"/>
+      <path class="trace" style="animation-delay:0.00s" d="M 76 252 V 263" stroke="#7fc7a3" stroke-width="1.6"/>
+      <circle cx="76" cy="272" r="9" fill="#1c2a22" stroke="#7fc7a3" stroke-width="1.4"/>
+      <circle class="led" style="animation-delay:0.00s" cx="76" cy="272" r="3.5" fill="#7fc7a3"/>
+      <text x="76" y="297" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" letter-spacing="0.4" fill="#a7ada7">DATA</text>
+    </g>
+    <g>
+      <path d="M 228 252 V 263" stroke="#303833" stroke-width="1.2"/>
+      <path class="trace" style="animation-delay:0.35s" d="M 228 252 V 263" stroke="#7fc7a3" stroke-width="1.6"/>
+      <circle cx="228" cy="272" r="9" fill="#1c2a22" stroke="#7fc7a3" stroke-width="1.4"/>
+      <circle class="led" style="animation-delay:0.42s" cx="228" cy="272" r="3.5" fill="#7fc7a3"/>
+      <text x="228" y="297" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" letter-spacing="0.4" fill="#a7ada7">AI</text>
+    </g>
+    <g>
+      <path d="M 380 252 V 263" stroke="#303833" stroke-width="1.2"/>
+      <path class="trace" style="animation-delay:0.70s" d="M 380 252 V 263" stroke="#7fc7a3" stroke-width="1.6"/>
+      <circle cx="380" cy="272" r="9" fill="#1c2a22" stroke="#7fc7a3" stroke-width="1.4"/>
+      <circle class="led" style="animation-delay:0.84s" cx="380" cy="272" r="3.5" fill="#7fc7a3"/>
+      <text x="380" y="297" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" letter-spacing="0.4" fill="#a7ada7">LIBRAS</text>
+    </g>
+    <g>
+      <path d="M 532 252 V 263" stroke="#303833" stroke-width="1.2"/>
+      <path class="trace" style="animation-delay:1.05s" d="M 532 252 V 263" stroke="#7fc7a3" stroke-width="1.6"/>
+      <circle cx="532" cy="272" r="9" fill="#1c2a22" stroke="#7fc7a3" stroke-width="1.4"/>
+      <circle class="led" style="animation-delay:1.26s" cx="532" cy="272" r="3.5" fill="#7fc7a3"/>
+      <text x="532" y="297" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" letter-spacing="0.4" fill="#a7ada7">IOT</text>
+    </g>
+    <g>
+      <path d="M 684 252 V 263" stroke="#303833" stroke-width="1.2"/>
+      <path class="trace" style="animation-delay:1.40s" d="M 684 252 V 263" stroke="#7fc7a3" stroke-width="1.6"/>
+      <circle cx="684" cy="272" r="9" fill="#1c2a22" stroke="#7fc7a3" stroke-width="1.4"/>
+      <circle class="led" style="animation-delay:1.68s" cx="684" cy="272" r="3.5" fill="#7fc7a3"/>
+      <text x="684" y="297" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="13" letter-spacing="0.4" fill="#a7ada7">STEM</text>
+    </g>
 </g>
 </svg>

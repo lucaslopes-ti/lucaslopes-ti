@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="320" viewBox="0 0 760 320" role="img" aria-label="Languages by code volume in public repositories: Python, C, TypeScript, C++, HTML, GDScript">
+<defs><style>
+  @keyframes fade { from { opacity: 0 } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  @keyframes grow { from { width: 0 } }
+  @keyframes seg { from { stroke-dasharray: 0 999 } }
+  @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .25 } }
+  @keyframes dash { to { stroke-dashoffset: -48 } }
+  @keyframes scan { to { transform: translateX(609px) } }
+  @keyframes orbit { to { transform: rotate(360deg) } }
+  .fade { animation: fade .9s ease both }
+  .fade2 { animation: fade .9s ease .3s both }
+  .draw { animation: draw 1.6s ease .2s both }
+  .bar { animation: grow 1s cubic-bezier(.2,.7,.2,1) both }
+  .seg { animation: seg 1.2s ease both }
+  .pulse { animation: pulse 3s ease-in-out 2 }
+  .dash { stroke-dasharray: 5 11; animation: dash 2.4s linear 2 }
+  .scan { animation: scan 3.5s linear 2 }
+  .orbit { animation: orbit 4s linear 1 }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style></defs>
+<rect width="760" height="320" rx="12" fill="#f3f2ec"/>
+<rect x="0.5" y="0.5" width="759" height="319" rx="11.5" fill="none" stroke="#d3d3c9"/>
+<circle class="seg" style="animation-delay:0.00s" cx="126" cy="146" r="66" fill="none" stroke="#3572A5" stroke-width="22" stroke-dasharray="343.40 71.30" stroke-dashoffset="0.00" transform="rotate(-90 126 146)"><title>Python: 82.8%</title></circle><circle class="seg" style="animation-delay:0.12s" cx="126" cy="146" r="66" fill="none" stroke="#555555" stroke-width="22" stroke-dasharray="19.17 395.52" stroke-dashoffset="-343.40" transform="rotate(-90 126 146)"><title>C: 4.6%</title></circle><circle class="seg" style="animation-delay:0.24s" cx="126" cy="146" r="66" fill="none" stroke="#3178c6" stroke-width="22" stroke-dasharray="12.26 402.43" stroke-dashoffset="-362.56" transform="rotate(-90 126 146)"><title>TypeScript: 3.0%</title></circle><circle class="seg" style="animation-delay:0.36s" cx="126" cy="146" r="66" fill="none" stroke="#f34b7d" stroke-width="22" stroke-dasharray="7.44 407.25" stroke-dashoffset="-374.82" transform="rotate(-90 126 146)"><title>C++: 1.8%</title></circle><circle class="seg" style="animation-delay:0.48s" cx="126" cy="146" r="66" fill="none" stroke="#e34c26" stroke-width="22" stroke-dasharray="6.57 408.12" stroke-dashoffset="-382.26" transform="rotate(-90 126 146)"><title>HTML: 1.6%</title></circle><circle class="seg" style="animation-delay:0.60s" cx="126" cy="146" r="66" fill="none" stroke="#355570" stroke-width="22" stroke-dasharray="5.26 409.43" stroke-dashoffset="-388.83" transform="rotate(-90 126 146)"><title>GDScript: 1.3%</title></circle><circle class="seg" style="animation-delay:0.72s" cx="126" cy="146" r="66" fill="none" stroke="#d3d3c9" stroke-width="22" stroke-dasharray="20.60 394.09" stroke-dashoffset="-394.09" transform="rotate(-90 126 146)"><title>Other: 5.0%</title></circle><circle class="orbit" style="transform-origin:126px 146px" cx="126" cy="146" r="84" fill="none" stroke="#1d6b49" stroke-width="1.5" stroke-dasharray="14 513" opacity=".55"/><text x="126" y="138" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#15181b">32</text>
+<text x="126" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#5c625f">languages</text>
+<text x="126" y="266" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="17" fill="#5c625f">public code</text><text x="272" y="63" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">Python</text>
+<rect x="442" y="49" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.00s" x="442" y="49" width="210.0" height="12" rx="6" fill="#3572A5"/>
+<text x="736" y="63" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">82.8%</text><text x="272" y="97" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">C</text>
+<rect x="442" y="83" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.09s" x="442" y="83" width="11.7" height="12" rx="6" fill="#555555"/>
+<text x="736" y="97" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">4.6%</text><text x="272" y="131" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">TypeScript</text>
+<rect x="442" y="117" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.18s" x="442" y="117" width="7.5" height="12" rx="6" fill="#3178c6"/>
+<text x="736" y="131" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">3.0%</text><text x="272" y="165" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">C++</text>
+<rect x="442" y="151" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.27s" x="442" y="151" width="6.0" height="12" rx="6" fill="#f34b7d"/>
+<text x="736" y="165" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">1.8%</text><text x="272" y="199" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">HTML</text>
+<rect x="442" y="185" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.36s" x="442" y="185" width="6.0" height="12" rx="6" fill="#e34c26"/>
+<text x="736" y="199" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">1.6%</text><text x="272" y="233" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#15181b">GDScript</text>
+<rect x="442" y="219" width="210" height="12" rx="6" fill="#e5e3d9"/>
+<rect class="bar" style="animation-delay:0.45s" x="442" y="219" width="6.0" height="12" rx="6" fill="#355570"/>
+<text x="736" y="233" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="23" fill="#5c625f">1.3%</text>
+</svg>
