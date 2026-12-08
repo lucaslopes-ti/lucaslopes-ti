@@ -12,8 +12,6 @@
 <a href="https://dev.to/lucas_lopes_ee92d9cd4fdbe">dev.to</a>
 </sub></p>
 
-### Data engineer, researcher and CODA
-
 I am the son of Deaf parents and grew up between Libras and Portuguese. Today I build products, data pipelines and AI for sign-language accessibility, and I teach STEM and programming.
 
 `MG · Brazil` · `first language: Libras` · `research: computer vision for sign language`
@@ -25,20 +23,22 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
-  <img alt="GitHub metrics" src="./assets/generated/stats-light.svg" width="100%">
+  <img alt="GitHub: 2,743 contributions in the last year, 82 public repositories, 88 followers and 17 stars on public repositories" src="./assets/generated/stats-light.svg" width="620">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
-  <img alt="GitHub contribution calendar" src="./assets/generated/activity-light.svg" width="100%">
+  <img alt="GitHub activity in the last year: 2,743 contributions" src="./assets/generated/activity-light.svg" width="620">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg">
-  <img alt="Languages by code volume" src="./assets/generated/languages-light.svg" width="100%">
+  <img alt="Languages by code volume in public repositories, led by Python, C, TypeScript" src="./assets/generated/languages-light.svg" width="620">
 </picture>
+
+<sub>Language volume adds up bytes across my public repositories; generated files and data are included.</sub>
 
 <br>
 
@@ -50,7 +50,7 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
       <a href="https://exataslibras.com.br"><img src="./assets/projects/exatas-libras.webp" alt="Exatas Libras" width="100%"></a>
     </td>
     <td width="42%" valign="top">
-      <h3><a href="https://exataslibras.com.br">Exatas Libras</a></h3>
+      <b><a href="https://exataslibras.com.br">Exatas Libras</a></b>
       <sub>STEM learning in Libras: signed video lessons, interactive exercises and a sign glossary for technical terms. <b>In development</b>, with the first lessons and signs in production.</sub><br><br>
       <sub><code>Libras · Python · C# · AWS</code></sub>
     </td>
@@ -96,9 +96,8 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 |---|---|---|---|
 | **From Grease to Bit** | A game about Industry 4.0: from an analog workshop to an autonomous factory | Three.js | [Play](https://lucaslopes.engineer/game-intro.html) |
 | **The Vault Case** | An SQL exercise framed as an investigation for my SENAI students | JavaScript · SQL | [Open](https://lucaslopes.engineer/sql-detective/) |
-| **Vitacell Laboratory** | Clinical lab website with booking and a patient area | WordPress · PHP | [Live](https://laboratoriovitacell.com.br) |
-| **BaoTamem** | Full-stack application with authentication, CRUD and a REST API | Full-stack · REST | [Live](https://baotamem.com.br/) · [Code](https://github.com/lucaslopes-ti/BaoTamem) |
-| **Donizeti Real Estate** | Property catalog with filters and direct WhatsApp contact | HTML · CSS · JS | [Live](https://donizetivilelacorretor.com.br/) · [Code](https://github.com/lucaslopes-ti/website_donizeticorretor) |
+| **BaoTamem** | Full-stack application with authentication, CRUD and a REST API | Full-stack · REST | [Code](https://github.com/lucaslopes-ti/BaoTamem) |
+| **Donizeti Real Estate** | Property catalog with filters and direct WhatsApp contact | HTML · CSS · JS | — |
 | **IoT pipeline** | Sensor data processed with PySpark on AWS all the way to Power BI | PySpark · AWS · Power BI | [GitHub](https://github.com/lucaslopes-ti/PBProject_Lucas) |
 | **SENAI Game Hub** | Where my students publish and play the games they made | JavaScript · Firebase | — |
 | **Homelab** | Stacked ThinkCentres running Proxmox and Docker on my shelf | Linux · Proxmox · Docker | — |
@@ -124,7 +123,7 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4>Work</h4>
+      <h3>Work</h3>
       <ul>
         <li><b>Programming and Game Development Instructor</b><br><sub>SENAI-MG · since 2025</sub></li>
         <li><b>Math, Physics and Calculus Teacher</b><br><sub>Sinaliza ENEM · since 2023</sub></li>
@@ -134,9 +133,9 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h4>Study</h4>
+      <h3>Study</h3>
       <ul>
-        <li><b>Professional M.Sc. in Science and Mathematics Education</b><br><sub>UFU · in progress, expected 2028</sub></li>
+        <li><b>Professional M.Sc. in Science and Mathematics Education</b><br><sub>UFU · in progress</sub></li>
         <li><b>Computer Engineering</b><br><sub>UFU</sub></li>
         <li><b>Information Technology, IoT track</b><br><sub>UNIVESP</sub></li>
         <li><b>Data Science and Big Data</b><br><sub>PUC Minas</sub></li>
@@ -152,7 +151,7 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 
 - **teaching** programming and game development for my SENAI-MG classes.
 - **signing** Math, Physics and Calculus for Deaf students at Sinaliza ENEM.
-- **researching** a professional master's at UFU (expected 2028) and computer vision for sign language.
+- **researching** a professional master's at UFU and computer vision for sign language.
 - **building** new content and signs for Exatas Libras.
 - **tinkering** with servers, containers and networks on the homelab.
 
@@ -179,7 +178,7 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 Filho de pais surdos, cresci entre Libras e português. Construo produtos, pipelines de dados e IA para acessibilidade em Libras, e ensino exatas e programação. Pesquiso visão computacional para reconhecer sinais de Libras. Base em **MG, Brasil**.
 
 - **Trabalho:** instrutor de programação e jogos no SENAI-MG (desde 2025); professor de Matemática, Física e Cálculo no Sinaliza ENEM (desde 2023); engenheiro de dados AWS na Compass.UOL (2024–2025); help desk no SESI (2024–2025); professor de Matemática na SEE-MG (2023–2024).
-- **Estudo:** mestrado profissional na UFU (em andamento, conclusão prevista em 2028), Engenharia da Computação (UFU), TI com ênfase em IoT (UNIVESP), Ciência de Dados e Big Data (PUC Minas) e Matemática (UNIUBE).
+- **Estudo:** mestrado profissional na UFU (em andamento), Engenharia da Computação (UFU), TI com ênfase em IoT (UNIVESP), Ciência de Dados e Big Data (PUC Minas) e Matemática (UNIUBE).
 - **Projetos:** Exatas Libras, VRadar, monitoramento de água com ESP32, Vem pro SENAI, SENAI Game Hub, Caso do Vault, Da Graxa ao Bit, Vitacell, BaoTamem, Donizeti Corretor, pipeline IoT e homelab.
 
 Mais detalhes em **[lucaslopes.engineer](https://lucaslopes.engineer)**.
