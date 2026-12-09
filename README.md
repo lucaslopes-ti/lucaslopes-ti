@@ -23,13 +23,13 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
-  <img alt="GitHub: 2,743 contributions in the last year, 82 public repositories, 88 followers and 17 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
+  <img alt="GitHub: 2,760 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
-  <img alt="GitHub activity in the last year: 2,743 contributions" src="./assets/generated/activity-light.svg" width="100%">
+  <img alt="GitHub activity in the last year: 2,760 contributions" src="./assets/generated/activity-light.svg" width="100%">
 </picture>
 
 <picture>
