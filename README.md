@@ -1,14 +1,34 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
-  <img alt="Lucas Lopes: data engineer, researcher and CODA. MG, Brazil. First language: Libras." src="./assets/banner-light.svg" width="100%">
+  <img alt="Editorial black-and-white halftone illustration of two open hands reaching toward a processor chip, with circuit traces and braille dot clusters, inside a thin wireframe window frame." src="./assets/banner-light.svg" width="100%">
 </picture>
 
-[lucaslopes.engineer](https://lucaslopes.engineer) · [lucas.dalps@gmail.com](mailto:lucas.dalps@gmail.com) · [LinkedIn](https://www.linkedin.com/in/lucaslopes-ti/) · [Exatas Libras](https://exataslibras.com.br) · [dev.to](https://dev.to/lucas_lopes_ee92d9cd4fdbe)
+<h1 align="center">Lucas Lopes</h1>
+
+<p align="center"><b>Data engineer · Researcher · CODA</b><br>
+MG, Brazil · first language: Libras</p>
+
+<p align="center">
+  <a href="https://lucaslopes.engineer">lucaslopes.engineer</a> ·
+  <a href="mailto:lucas.dalps@gmail.com">lucas.dalps@gmail.com</a> ·
+  <a href="https://www.linkedin.com/in/lucaslopes-ti/">LinkedIn</a> ·
+  <a href="https://exataslibras.com.br">Exatas Libras</a> ·
+  <a href="https://dev.to/lucas_lopes_ee92d9cd4fdbe">dev.to</a>
+</p>
+
+## About
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.png">
+  <img align="right" width="34%" alt="Black-and-white halftone illustration of two open hands reaching toward a processor chip, with circuit traces and braille dot clusters." src="./assets/about-light.png">
+</picture>
 
 I am the son of Deaf parents and grew up between Libras and Portuguese. Today I build products, data pipelines and AI for sign-language accessibility, and I teach STEM and programming.
 
 `MG · Brazil` · `first language: Libras` · `research: computer vision for sign language`
+
+<br clear="all">
 
 ## Selected work
 
@@ -39,13 +59,13 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
-  <img alt="GitHub: 3,151 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
+  <img alt="GitHub: 3,152 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
-  <img alt="GitHub activity in the last year: 3,151 contributions" src="./assets/generated/activity-light.svg" width="100%">
+  <img alt="GitHub activity in the last year: 3,152 contributions" src="./assets/generated/activity-light.svg" width="100%">
 </picture>
 
 <picture>

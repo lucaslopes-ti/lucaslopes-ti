@@ -15,12 +15,12 @@ const W = 760;
 
 const THEMES = {
   light: {
-    bg: "#f3f2ec", panel: "#faf9f4", ink: "#15181b", muted: "#5c625f", rule: "#d3d3c9",
-    accent: "#1d6b49", accentSoft: "#e2ede6", track: "#e5e3d9", dark: false,
+    bg: "#ffffff", panel: "#fafafa", ink: "#0a0a0a", muted: "#525252", rule: "#c9c9c9",
+    accent: "#0a0a0a", accentSoft: "#ededed", track: "#e5e5e5", dark: false,
   },
   dark: {
-    bg: "#101411", panel: "#151a16", ink: "#ecebe4", muted: "#a7ada7", rule: "#303833",
-    accent: "#7fc7a3", accentSoft: "#1c2a22", track: "#232a25", dark: true,
+    bg: "#0b0b0c", panel: "#141414", ink: "#f5f5f5", muted: "#b3b3b3", rule: "#3a3a3a",
+    accent: "#f5f5f5", accentSoft: "#1c1c1c", track: "#262626", dark: true,
   },
 };
 
@@ -111,7 +111,7 @@ const data = {
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = (value) => value.toLocaleString("en-US");
 const pct = (ratio) => (ratio * 100).toFixed(1) + "%";
-const langColor = (name, item, p) => (p.dark && name === "C" ? "#9CA3AF" : item.color || p.muted);
+const langColor = (name, item, p, i = 0) => (p.dark ? ["#f5f5f5", "#cfcfcf", "#ababab", "#888888", "#666666", "#4a4a4a"] : ["#0a0a0a", "#3f3f3f", "#5f5f5f", "#7f7f7f", "#a3a3a3", "#c7c7c7"])[i % 6];
 
 function frame(height, p, label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">
@@ -178,7 +178,7 @@ function languagesSvg(p) {
   const total = data.languages.reduce((sum, [, item]) => sum + item.size, 0);
   const top = data.languages.slice(0, 6);
   const other = total - top.reduce((sum, [, item]) => sum + item.size, 0);
-  const slices = [...top.map(([name, item]) => [name, item.size, langColor(name, item, p)]), ["Other", other, p.rule]];
+  const slices = [...top.map(([name, item], i) => [name, item.size, langColor(name, item, p, i)]), ["Other", other, p.rule]];
   const cx = 126, cy = 146, radius = 66, thickness = 22;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
@@ -199,7 +199,7 @@ function languagesSvg(p) {
     const width = Math.max(6, (item.size / top[0][1].size) * 210);
     bars += `<text x="272" y="${y + 5}" font-family="${MONO}" font-size="28" fill="${p.ink}">${esc(name)}</text>
 <rect x="442" y="${y - 9}" width="210" height="12" rx="6" fill="${p.track}"/>
-<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p)}"/>
+<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p, i)}"/>
 <text x="736" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="23" fill="${p.muted}">${pct(item.size / total)}</text>`;
   });
   const label = `Languages by code volume in public repositories: ${top.map(([name]) => name).join(", ")}`;
