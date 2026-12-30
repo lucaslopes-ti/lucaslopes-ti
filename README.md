@@ -32,11 +32,13 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 
 ## Selected work
 
-<a href="https://exataslibras.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/exatas-libras-dark.svg"><img alt="Exatas Libras: STEM learning in Libras with signed video lessons, interactive exercises and a sign glossary for technical terms. In development, with the first lessons and signs in production. Stack: Libras, Python, C#, AWS." src="./assets/projects/cards/exatas-libras-light.svg" width="400"></picture></a> <a href="https://vradar.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vradar-dark.svg"><img alt="VRadar: Windows app that shows the direction of game audio on a radar, without touching game files. Over 100 licenses sold, used by Deaf FPS players. Stack: Python, audio, Windows." src="./assets/projects/cards/vradar-light.svg" width="400"></picture></a>
-
-<a href="https://github.com/lucaslopes-ti/monitoramento_agua_vue"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/water-monitored-dark.svg"><img alt="Water, monitored: ESP32 with pH, turbidity and temperature sensors sending readings over MQTT to a Vue.js dashboard. Stack: ESP32, MQTT, Vue.js." src="./assets/projects/cards/water-monitored-light.svg" width="400"></picture></a> <a href="https://www.vemprosenai.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vem-pro-senai-dark.svg"><img alt="Vem pro SENAI: course site for SENAI Uberlândia, with catalog, enrollment and contact. Stack: React, TypeScript." src="./assets/projects/cards/vem-pro-senai-light.svg" width="400"></picture></a>
-
+<p align="center">
+<a href="https://exataslibras.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/exatas-libras-dark.svg"><img alt="Exatas Libras: STEM learning in Libras with signed video lessons, interactive exercises and a sign glossary for technical terms. In development, with the first lessons and signs in production. Stack: Libras, Python, C#, AWS." src="./assets/projects/cards/exatas-libras-light.svg" width="400"></picture></a>
+<a href="https://vradar.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vradar-dark.svg"><img alt="VRadar: Windows app that shows the direction of game audio on a radar, without touching game files. Over 100 licenses sold, used by Deaf FPS players. Stack: Python, audio, Windows." src="./assets/projects/cards/vradar-light.svg" width="400"></picture></a>
+<a href="https://github.com/lucaslopes-ti/monitoramento_agua_vue"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/water-monitored-dark.svg"><img alt="Water, monitored: ESP32 with pH, turbidity and temperature sensors sending readings over MQTT to a Vue.js dashboard. Stack: ESP32, MQTT, Vue.js." src="./assets/projects/cards/water-monitored-light.svg" width="400"></picture></a>
+<a href="https://www.vemprosenai.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vem-pro-senai-dark.svg"><img alt="Vem pro SENAI: course site for SENAI Uberlândia, with catalog, enrollment and contact. Stack: React, TypeScript." src="./assets/projects/cards/vem-pro-senai-light.svg" width="400"></picture></a>
 <a href="https://laboratoriovitacell.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vitacell-dark.svg"><img alt="Vitacell Laboratory: clinical lab website with booking and a patient area. Stack: WordPress, PHP." src="./assets/projects/cards/vitacell-light.svg" width="400"></picture></a>
+</p>
 
 <details>
 <summary><b>More projects</b></summary>
@@ -86,11 +88,11 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 
 | Module | Tools |
 |---|---|
-| **U1 · Data & cloud** | Python · AWS · PySpark · PostgreSQL · Pandas |
-| **U2 · Web** | JavaScript · Vue.js · ASP.NET · Firebase · Three.js |
-| **U3 · Languages & versioning** | C# · Java · C/C++ · Git |
-| **U4 · Hardware, IoT & systems** | ESP32 · Arduino · MQTT · Linux · Docker · Proxmox |
-| **U5 · Games** | Godot · Unity |
+| **Data & cloud** | Python · AWS · PySpark · PostgreSQL · Pandas |
+| **Web** | JavaScript · Vue.js · ASP.NET · Firebase · Three.js |
+| **Languages & versioning** | C# · Java · C/C++ · Git |
+| **Hardware, IoT & systems** | ESP32 · Arduino · MQTT · Linux · Docker · Proxmox |
+| **Games** | Godot · Unity |
 
 ## Path
 
