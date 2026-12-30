@@ -15,12 +15,12 @@ const W = 760;
 
 const THEMES = {
   light: {
-    bg: "#f3f2ec", panel: "#faf9f4", ink: "#15181b", muted: "#5c625f", rule: "#d3d3c9",
-    accent: "#1d6b49", accentSoft: "#e2ede6", track: "#e5e3d9", dark: false,
+    bg: "#ffffff", panel: "#fafafa", ink: "#0a0a0a", muted: "#525252", rule: "#c9c9c9",
+    accent: "#0a0a0a", accentSoft: "#ededed", track: "#e5e5e5", dark: false,
   },
   dark: {
-    bg: "#101411", panel: "#151a16", ink: "#ecebe4", muted: "#a7ada7", rule: "#303833",
-    accent: "#7fc7a3", accentSoft: "#1c2a22", track: "#232a25", dark: true,
+    bg: "#0b0b0c", panel: "#141414", ink: "#f5f5f5", muted: "#b3b3b3", rule: "#3a3a3a",
+    accent: "#f5f5f5", accentSoft: "#1c1c1c", track: "#262626", dark: true,
   },
 };
 
@@ -111,7 +111,7 @@ const data = {
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = (value) => value.toLocaleString("en-US");
 const pct = (ratio) => (ratio * 100).toFixed(1) + "%";
-const langColor = (name, item, p) => (p.dark && name === "C" ? "#9CA3AF" : item.color || p.muted);
+const langColor = (name, item, p, i = 0) => (p.dark ? ["#f5f5f5", "#cfcfcf", "#ababab", "#888888", "#666666", "#4a4a4a"] : ["#0a0a0a", "#3f3f3f", "#5f5f5f", "#7f7f7f", "#a3a3a3", "#c7c7c7"])[i % 6];
 
 function frame(height, p, label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">
@@ -163,7 +163,7 @@ function statsSvg(p) {
     const x = i % 2 === 0 ? 24 : 220;
     const y = i < 2 ? 0 : 96;
     body += `<text x="${x}" y="${82 + y}" font-family="${SANS}" font-size="44" font-weight="700" letter-spacing="-1" fill="${p.ink}">${esc(value)}</text>
-<text x="${x}" y="${120 + y}" font-family="${MONO}" font-size="24" fill="${p.ink}">${esc(label)}</text>`;
+<text x="${x}" y="${120 + y}" font-family="${MONO}" font-size="21" fill="${p.ink}">${esc(label)}</text>`;
   });
   body += `<line x1="390" y1="30" x2="390" y2="216" stroke="${p.rule}"/>`;
   body += `<text x="416" y="48" font-family="${MONO}" font-size="21" fill="${p.muted}">contributions \u00B7 last year</text>`;
@@ -178,7 +178,7 @@ function languagesSvg(p) {
   const total = data.languages.reduce((sum, [, item]) => sum + item.size, 0);
   const top = data.languages.slice(0, 6);
   const other = total - top.reduce((sum, [, item]) => sum + item.size, 0);
-  const slices = [...top.map(([name, item]) => [name, item.size, langColor(name, item, p)]), ["Other", other, p.rule]];
+  const slices = [...top.map(([name, item], i) => [name, item.size, langColor(name, item, p, i)]), ["Other", other, p.rule]];
   const cx = 126, cy = 146, radius = 66, thickness = 22;
   const circumference = 2 * Math.PI * radius;
   let offset = 0;
@@ -190,16 +190,16 @@ function languagesSvg(p) {
   });
   donut += `<circle class="orbit" style="transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${radius + 18}" fill="none" stroke="${p.accent}" stroke-width="1.5" stroke-dasharray="14 513" opacity=".55"/>`;
   donut += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="${SANS}" font-size="32" font-weight="700" fill="${p.ink}">${data.languages.length}</text>
-<text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">languages</text>
+<text x="${cx}" y="${cy + 29}" text-anchor="middle" font-family="${MONO}" font-size="16" fill="${p.muted}">languages</text>
 <text x="${cx}" y="${cy + 120}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">public code</text>`;
 
   let bars = "";
   top.forEach(([name, item], i) => {
     const y = 58 + i * 34;
     const width = Math.max(6, (item.size / top[0][1].size) * 210);
-    bars += `<text x="272" y="${y + 5}" font-family="${MONO}" font-size="28" fill="${p.ink}">${esc(name)}</text>
+    bars += `<text x="272" y="${y + 5}" font-family="${MONO}" font-size="26" fill="${p.ink}">${esc(name)}</text>
 <rect x="442" y="${y - 9}" width="210" height="12" rx="6" fill="${p.track}"/>
-<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p)}"/>
+<rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p, i)}"/>
 <text x="736" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="23" fill="${p.muted}">${pct(item.size / total)}</text>`;
   });
   const label = `Languages by code volume in public repositories: ${top.map(([name]) => name).join(", ")}`;
@@ -263,36 +263,36 @@ function activitySvg(p) {
 
 function stackSvg(p) {
   const nodes = [
-    { x: 380, y: 52, id: "U1", title: "Data & Cloud", sub: "Python \u00B7 AWS" },
-    { x: 618, y: 118, id: "U2", title: "Web", sub: "Vue \u00B7 Firebase" },
-    { x: 527, y: 224, id: "U3", title: "Languages", sub: "C# \u00B7 Java \u00B7 C" },
-    { x: 233, y: 224, id: "U4", title: "Hardware", sub: "IoT \u00B7 ESP32 \u00B7 Linux" },
-    { x: 142, y: 118, id: "U5", title: "Games", sub: "Godot \u00B7 Unity" },
+    { x: 380, y: 58, id: "01", title: "Data & Cloud", sub: "Python \u00B7 AWS" },
+    { x: 618, y: 118, id: "02", title: "Web", sub: "Vue \u00B7 Firebase" },
+    { x: 527, y: 224, id: "03", title: "Languages", sub: "C# \u00B7 Java \u00B7 C" },
+    { x: 233, y: 224, id: "04", title: "Hardware", sub: "IoT \u00B7 ESP32 \u00B7 Linux" },
+    { x: 142, y: 118, id: "05", title: "Games", sub: "Godot \u00B7 Unity" },
   ];
   const traces = [
-    "M380 116 V85",
-    "M430 137 C470 137 480 118 518 118",
-    "M415 174 C450 180 490 191 527 191",
-    "M345 174 C310 180 270 191 233 191",
-    "M330 137 C300 137 280 118 242 118",
+    "M380 92 V120",
+    "M436 145 H520",
+    "M400 170 V180 H527 V190",
+    "M360 170 V180 H233 V190",
+    "M332 145 H240",
   ];
-  let body = `<g fill="none" stroke="${p.rule}" stroke-width="1.2">${traces.map((d) => `<path d="${d}"/>`).join("")}</g>`;
-  body += `<g fill="none" stroke="${p.accent}" stroke-width="1.6" stroke-linecap="round">${traces.map((d, i) => `<path class="dash" style="animation-delay:${(i * 0.3).toFixed(2)}s" d="${d}"/>`).join("")}</g>`;
+  let body = `<g fill="none" stroke="${p.ink}" stroke-width="1.2">${traces.map((d) => `<path d="${d}"/>`).join("")}</g>`;
   nodes.forEach((node, i) => {
-    const x = node.x - 100;
-    const y = node.y - 37;
-    body += `<g class="fade" style="animation-delay:${(0.3 + i * 0.12).toFixed(2)}s">
-  <rect x="${x}" y="${y}" width="200" height="74" rx="9" fill="${p.panel}" stroke="${p.rule}"/>
-  <circle class="pulse" style="animation-delay:${(i * 0.4).toFixed(2)}s" cx="${x + 16}" cy="${y + 16}" r="3.5" fill="${p.accent}"/>
-  <text x="${x + 184}" y="${y + 20}" text-anchor="end" font-family="${MONO}" font-size="12" letter-spacing="0.8" fill="${p.muted}">${node.id}</text>
-  <text x="${x + 16}" y="${y + 44}" font-family="${SANS}" font-size="24" font-weight="600" fill="${p.ink}">${esc(node.title)}</text>
-  <text x="${x + 16}" y="${y + 67}" font-family="${MONO}" font-size="16" fill="${p.muted}">${esc(node.sub)}</text>
+    const w = 196, h = 68;
+    const x = node.x - w / 2;
+    const y = node.y - h / 2;
+    body += `<g class="fade" style="animation-delay:${(0.2 + i * 0.1).toFixed(2)}s">
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.bg}" stroke="${p.rule}"/>
+  <rect x="${x}" y="${y}" width="5" height="5" fill="${p.bg}" stroke="${p.ink}" stroke-width="1"/>
+  <text x="${x + w - 12}" y="${y + 18}" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="0.8" fill="${p.muted}">${node.id}</text>
+  <text x="${x + 14}" y="${y + 40}" font-family="${SANS}" font-size="22" font-weight="600" fill="${p.ink}">${esc(node.title)}</text>
+  <text x="${x + 14}" y="${y + 59}" font-family="${MONO}" font-size="14" fill="${p.muted}">${esc(node.sub)}</text>
 </g>`;
   });
   body += `<g class="fade" style="animation-delay:.1s">
-  <rect x="330" y="116" width="100" height="58" rx="9" fill="${p.accentSoft}" stroke="${p.accent}"/>
-  <text x="380" y="146" text-anchor="middle" font-family="${MONO}" font-size="19" font-weight="600" fill="${p.ink}">LL</text>
-  <text x="380" y="163" text-anchor="middle" font-family="${MONO}" font-size="9.5" letter-spacing="1" fill="${p.muted}">STACK</text>
+  <rect x="332" y="120" width="96" height="50" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/>
+  <rect x="332" y="120" width="5" height="5" fill="${p.ink}"/>
+  <text x="380" y="152" text-anchor="middle" font-family="${MONO}" font-size="22" font-weight="700" fill="${p.ink}">LL</text>
 </g>`;
   return frame(290, p, "Stack diagram: five domains around Lucas Lopes", body);
 }
