@@ -21,7 +21,7 @@ MG, Brazil · first language: Libras</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.png">
-  <img align="right" width="34%" alt="Black-and-white halftone illustration of two open hands reaching toward a processor chip, with circuit traces and braille dot clusters." src="./assets/about-light.png">
+  <img align="right" width="40%" alt="Black-and-white halftone portrait of Lucas Lopes smiling, wearing glasses, with a landscape behind him, inside a thin wireframe frame." src="./assets/about-light.png">
 </picture>
 
 I am the son of Deaf parents and grew up between Libras and Portuguese. Today I build products, data pipelines and AI for sign-language accessibility, and I teach STEM and programming.

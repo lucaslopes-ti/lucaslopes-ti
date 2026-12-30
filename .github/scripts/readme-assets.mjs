@@ -190,7 +190,7 @@ function languagesSvg(p) {
   });
   donut += `<circle class="orbit" style="transform-origin:${cx}px ${cy}px" cx="${cx}" cy="${cy}" r="${radius + 18}" fill="none" stroke="${p.accent}" stroke-width="1.5" stroke-dasharray="14 513" opacity=".55"/>`;
   donut += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="${SANS}" font-size="32" font-weight="700" fill="${p.ink}">${data.languages.length}</text>
-<text x="${cx}" y="${cy + 34}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">languages</text>
+<text x="${cx}" y="${cy + 29}" text-anchor="middle" font-family="${MONO}" font-size="16" fill="${p.muted}">languages</text>
 <text x="${cx}" y="${cy + 120}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">public code</text>`;
 
   let bars = "";
