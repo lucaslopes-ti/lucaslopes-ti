@@ -111,7 +111,9 @@ const data = {
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nf = (value) => value.toLocaleString("en-US");
 const pct = (ratio) => (ratio * 100).toFixed(1) + "%";
-const langColor = (name, item, p, i = 0) => (p.dark ? ["#f5f5f5", "#cfcfcf", "#ababab", "#888888", "#666666", "#4a4a4a"] : ["#0a0a0a", "#3f3f3f", "#5f5f5f", "#7f7f7f", "#a3a3a3", "#c7c7c7"])[i % 6];
+// Six grays per theme. The lightest (light) / darkest (dark) stay >= 3:1 against the bar track
+// (#e5e5e5 / #262626), so small slices and short bars never fade into it.
+const langColor = (name, item, p, i = 0) => (p.dark ? ["#f5f5f5", "#d6d6d6", "#b8b8b8", "#9b9b9b", "#818181", "#747474"] : ["#0a0a0a", "#2b2b2b", "#4a4a4a", "#616161", "#737373", "#828282"])[i % 6];
 
 function frame(height, p, label, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(label)}">
@@ -193,12 +195,16 @@ function languagesSvg(p) {
 <text x="${cx}" y="${cy + 29}" text-anchor="middle" font-family="${MONO}" font-size="16" fill="${p.muted}">languages</text>
 <text x="${cx}" y="${cy + 120}" text-anchor="middle" font-family="${MONO}" font-size="17" fill="${p.muted}">public code</text>`;
 
+  // Every bar starts at BAR_MIN px and shares the rest of the track by code volume, so small
+  // languages stay visible and keep their order instead of collapsing into 6 px dots.
+  const BAR_TRACK = 210;
+  const BAR_MIN = 16;
   let bars = "";
   top.forEach(([name, item], i) => {
     const y = 58 + i * 34;
-    const width = Math.max(6, (item.size / top[0][1].size) * 210);
+    const width = BAR_MIN + (BAR_TRACK - BAR_MIN) * (item.size / top[0][1].size);
     bars += `<text x="272" y="${y + 5}" font-family="${MONO}" font-size="26" fill="${p.ink}">${esc(name)}</text>
-<rect x="442" y="${y - 9}" width="210" height="12" rx="6" fill="${p.track}"/>
+<rect x="442" y="${y - 9}" width="${BAR_TRACK}" height="12" rx="6" fill="${p.track}"/>
 <rect class="bar" style="animation-delay:${(i * 0.09).toFixed(2)}s" x="442" y="${y - 9}" width="${width.toFixed(1)}" height="12" rx="6" fill="${langColor(name, item, p, i)}"/>
 <text x="736" y="${y + 5}" text-anchor="end" font-family="${MONO}" font-size="23" fill="${p.muted}">${pct(item.size / total)}</text>`;
   });
@@ -271,17 +277,17 @@ function stackSvg(p) {
   ];
   const traces = [
     "M380 92 V120",
-    "M436 145 H520",
+    "M428 145 H520",
     "M400 170 V180 H527 V190",
     "M360 170 V180 H233 V190",
     "M332 145 H240",
   ];
-  let body = `<g fill="none" stroke="${p.ink}" stroke-width="1.2">${traces.map((d) => `<path d="${d}"/>`).join("")}</g>`;
+  let desk = `<g fill="none" stroke="${p.ink}" stroke-width="1.2">${traces.map((d) => `<path d="${d}"/>`).join("")}</g>`;
   nodes.forEach((node, i) => {
     const w = 196, h = 68;
     const x = node.x - w / 2;
     const y = node.y - h / 2;
-    body += `<g class="fade" style="animation-delay:${(0.2 + i * 0.1).toFixed(2)}s">
+    desk += `<g class="fade" style="animation-delay:${(0.2 + i * 0.1).toFixed(2)}s">
   <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${p.bg}" stroke="${p.rule}"/>
   <rect x="${x}" y="${y}" width="5" height="5" fill="${p.bg}" stroke="${p.ink}" stroke-width="1"/>
   <text x="${x + w - 12}" y="${y + 18}" text-anchor="end" font-family="${MONO}" font-size="11" letter-spacing="0.8" fill="${p.muted}">${node.id}</text>
@@ -289,13 +295,56 @@ function stackSvg(p) {
   <text x="${x + 14}" y="${y + 59}" font-family="${MONO}" font-size="14" fill="${p.muted}">${esc(node.sub)}</text>
 </g>`;
   });
-  body += `<g class="fade" style="animation-delay:.1s">
+  desk += `<g class="fade" style="animation-delay:.1s">
   <rect x="332" y="120" width="96" height="50" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/>
   <rect x="332" y="120" width="5" height="5" fill="${p.ink}"/>
   <text x="380" y="152" text-anchor="middle" font-family="${MONO}" font-size="22" font-weight="700" fill="${p.ink}">LL</text>
 </g>`;
-  return frame(290, p, "Stack diagram: five domains around Lucas Lopes", body);
+
+  // Narrow render (<= 640 px wide, e.g. GitHub on a phone): a 2 x 3 grid with type large enough
+  // to stay readable once the 760-unit viewBox is scaled down. The desktop drawing is untouched.
+  const cellW = 360, cellH = 80, gapX = 12, gapY = 11, padX = 14, padY = 14;
+  const cols = [padX, padX + cellW + gapX];
+  const rows = [padY, padY + cellH + gapY, padY + 2 * (cellH + gapY)];
+  let mob = `<g fill="none" stroke="${p.ink}" stroke-width="1.2">`;
+  cols.forEach((cx) => {
+    mob += `<path d="M${cx + cellW / 2} ${rows[0] + cellH} V${rows[1]}"/><path d="M${cx + cellW / 2} ${rows[1] + cellH} V${rows[2]}"/>`;
+  });
+  mob += `</g>`;
+  nodes.forEach((node, i) => {
+    const x = cols[i % 2];
+    const y = rows[Math.floor(i / 2)];
+    mob += `<g class="fade" style="animation-delay:${(0.2 + i * 0.1).toFixed(2)}s">
+  <rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${p.bg}" stroke="${p.rule}"/>
+  <rect x="${x}" y="${y}" width="5" height="5" fill="${p.bg}" stroke="${p.ink}" stroke-width="1"/>
+  <text x="${x + cellW - 10}" y="${y + 20}" text-anchor="end" font-family="${MONO}" font-size="15" letter-spacing="0.8" fill="${p.muted}">${node.id}</text>
+  <text x="${x + 14}" y="${y + 38}" font-family="${SANS}" font-size="27" font-weight="600" fill="${p.ink}">${esc(node.title)}</text>
+  <text x="${x + 14}" y="${y + 67}" font-family="${MONO}" font-size="25" fill="${p.muted}">${esc(node.sub)}</text>
+</g>`;
+  });
+  const lx = cols[1], ly = rows[2];
+  mob += `<g class="fade" style="animation-delay:.1s">
+  <rect x="${lx}" y="${ly}" width="${cellW}" height="${cellH}" fill="${p.bg}" stroke="${p.ink}" stroke-width="1.5"/>
+  <rect x="${lx}" y="${ly}" width="5" height="5" fill="${p.ink}"/>
+  <text x="${lx + cellW / 2}" y="${ly + 52}" text-anchor="middle" font-family="${MONO}" font-size="32" font-weight="700" fill="${p.ink}">LL</text>
+</g>`;
+  const css = `<style>.m{display:none}@media (max-width:640px){.d{display:none}.m{display:inline}}</style>`;
+  return frame(290, p, "Stack diagram: five domains around Lucas Lopes", `${css}<g class="d">${desk}</g><g class="m">${mob}</g>`);
 }
+
+// The About portrait keeps its desktop float; on a narrow screen a second, centred copy
+// (this SVG wrapper around the same PNG) sits above the text. The matching transparent
+// spacer hides each variant on the other breakpoint.
+function aboutMobileSvg(theme) {
+  const png = readFileSync(`assets/about-${theme}.png`).toString("base64");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380">
+<image href="data:image/png;base64,${png}" x="100" y="10" width="360" height="360"/>
+</svg>
+`;
+}
+
+const SPACER = `<svg xmlns="http://www.w3.org/2000/svg" width="100000" height="1" viewBox="0 0 100000 1"></svg>
+`;
 
 mkdirSync(OUT, { recursive: true });
 for (const [name, palette] of Object.entries(THEMES)) {
@@ -303,7 +352,9 @@ for (const [name, palette] of Object.entries(THEMES)) {
   writeFileSync(join(OUT, `languages-${name}.svg`), languagesSvg(palette), "utf8");
   writeFileSync(join(OUT, `activity-${name}.svg`), activitySvg(palette), "utf8");
   writeFileSync(join(OUT, `stack-${name}.svg`), stackSvg(palette), "utf8");
+  writeFileSync(join(OUT, `about-mobile-${name}.svg`), aboutMobileSvg(name), "utf8");
 }
+writeFileSync(join(OUT, "spacer.svg"), SPACER, "utf8");
 
 const readmePath = "README.md";
 let readme = readFileSync(readmePath, "utf8");
