@@ -6,7 +6,7 @@
 
 <h1 align="center">Lucas Lopes</h1>
 
-<p align="center"><b>Data engineer · Researcher · CODA</b><br>
+<p align="center"><b>Computer engineer · Researcher · CODA</b><br>
 MG, Brazil · first language: Libras</p>
 
 <p align="center">
