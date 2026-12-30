@@ -1,92 +1,22 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg">
-  <img alt="Lucas Lopes, data engineer, researcher and CODA" src="./assets/banner-light.svg" width="100%">
+  <img alt="Lucas Lopes: data engineer, researcher and CODA. MG, Brazil. First language: Libras." src="./assets/banner-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>
-<a href="https://lucaslopes.engineer">lucaslopes.engineer</a> ·
-<a href="mailto:lucas.dalps@gmail.com">lucas.dalps@gmail.com</a> ·
-<a href="https://www.linkedin.com/in/lucaslopes-ti/">LinkedIn</a> ·
-<a href="https://exataslibras.com.br">Exatas Libras</a> ·
-<a href="https://dev.to/lucas_lopes_ee92d9cd4fdbe">dev.to</a>
-</sub></p>
+[lucaslopes.engineer](https://lucaslopes.engineer) · [lucas.dalps@gmail.com](mailto:lucas.dalps@gmail.com) · [LinkedIn](https://www.linkedin.com/in/lucaslopes-ti/) · [Exatas Libras](https://exataslibras.com.br) · [dev.to](https://dev.to/lucas_lopes_ee92d9cd4fdbe)
 
 I am the son of Deaf parents and grew up between Libras and Portuguese. Today I build products, data pipelines and AI for sign-language accessibility, and I teach STEM and programming.
 
 `MG · Brazil` · `first language: Libras` · `research: computer vision for sign language`
 
-<br>
-
-## In numbers
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
-  <img alt="GitHub: 3,144 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
-  <img alt="GitHub activity in the last year: 3,144 contributions" src="./assets/generated/activity-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg">
-  <img alt="Languages by code volume in public repositories, led by Python, C, TypeScript" src="./assets/generated/languages-light.svg" width="100%">
-</picture>
-
-<sub>Language volume adds up bytes across my public repositories; generated files and data are included.</sub>
-
-<br>
-
 ## Selected work
 
-<table>
-  <tr>
-    <td width="58%" valign="top">
-      <a href="https://exataslibras.com.br"><img src="./assets/projects/exatas-libras.webp" alt="Exatas Libras" width="100%"></a>
-    </td>
-    <td width="42%" valign="top">
-      <b><a href="https://exataslibras.com.br">Exatas Libras</a></b>
-      <sub>STEM learning in Libras: signed video lessons, interactive exercises and a sign glossary for technical terms. <b>In development</b>, with the first lessons and signs in production.</sub><br><br>
-      <sub><code>Libras · Python · C# · AWS</code></sub>
-    </td>
-  </tr>
-</table>
+<a href="https://exataslibras.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/exatas-libras-dark.svg"><img alt="Exatas Libras: STEM learning in Libras with signed video lessons, interactive exercises and a sign glossary for technical terms. In development, with the first lessons and signs in production. Stack: Libras, Python, C#, AWS." src="./assets/projects/cards/exatas-libras-light.svg" width="400"></picture></a> <a href="https://vradar.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vradar-dark.svg"><img alt="VRadar: Windows app that shows the direction of game audio on a radar, without touching game files. Over 100 licenses sold, used by Deaf FPS players. Stack: Python, audio, Windows." src="./assets/projects/cards/vradar-light.svg" width="400"></picture></a>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://vradar.com.br"><img src="./assets/projects/audioradar.webp" alt="VRadar" width="100%"></a>
-      <b><a href="https://vradar.com.br">VRadar</a></b><br>
-      <sub>Windows app that shows the direction of game audio on a radar, without touching game files. <b>Over 100 licenses sold</b>, used by Deaf FPS players.</sub><br>
-      <sub><code>Python · audio · Windows</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/lucaslopes-ti/monitoramento_agua_vue"><img src="./assets/projects/esp32-iot.webp" alt="Water quality monitor" width="100%"></a>
-      <b><a href="https://github.com/lucaslopes-ti/monitoramento_agua_vue">Water, monitored</a></b><br>
-      <sub>ESP32 with pH, turbidity and temperature sensors sending readings over MQTT to a Vue.js dashboard.</sub><br>
-      <sub><code>ESP32 · MQTT · Vue.js</code></sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://www.vemprosenai.com.br/"><img src="./assets/projects/vemprosenai.webp" alt="Vem pro SENAI" width="100%"></a>
-      <b><a href="https://www.vemprosenai.com.br/">Vem pro SENAI</a></b><br>
-      <sub>Course site for SENAI Uberlândia, with catalog, enrollment and contact.</sub><br>
-      <sub><code>React · TypeScript</code></sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://laboratoriovitacell.com.br"><img src="./assets/projects/vitacell.webp" alt="Vitacell Laboratory" width="100%"></a>
-      <b><a href="https://laboratoriovitacell.com.br">Vitacell Laboratory</a></b><br>
-      <sub>Clinical lab website with booking and a patient area.</sub><br>
-      <sub><code>WordPress · PHP</code></sub>
-    </td>
-  </tr>
-</table>
+<a href="https://github.com/lucaslopes-ti/monitoramento_agua_vue"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/water-monitored-dark.svg"><img alt="Water, monitored: ESP32 with pH, turbidity and temperature sensors sending readings over MQTT to a Vue.js dashboard. Stack: ESP32, MQTT, Vue.js." src="./assets/projects/cards/water-monitored-light.svg" width="400"></picture></a> <a href="https://www.vemprosenai.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vem-pro-senai-dark.svg"><img alt="Vem pro SENAI: course site for SENAI Uberlândia, with catalog, enrollment and contact. Stack: React, TypeScript." src="./assets/projects/cards/vem-pro-senai-light.svg" width="400"></picture></a>
+
+<a href="https://laboratoriovitacell.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/projects/cards/vitacell-dark.svg"><img alt="Vitacell Laboratory: clinical lab website with booking and a patient area. Stack: WordPress, PHP." src="./assets/projects/cards/vitacell-light.svg" width="400"></picture></a>
 
 <details>
 <summary><b>More projects</b></summary>
@@ -104,7 +34,27 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 
 </details>
 
-<br>
+## In numbers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
+  <img alt="GitHub: 3,151 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
+  <img alt="GitHub activity in the last year: 3,151 contributions" src="./assets/generated/activity-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/languages-light.svg">
+  <img alt="Languages by code volume in public repositories, led by Python, C, TypeScript" src="./assets/generated/languages-light.svg" width="100%">
+</picture>
+
+<sub>Language volume adds up bytes across my public repositories; generated files and data are included.</sub>
 
 ## Stack
 
@@ -122,36 +72,23 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 | **U4 · Hardware, IoT & systems** | ESP32 · Arduino · MQTT · Linux · Docker · Proxmox |
 | **U5 · Games** | Godot · Unity |
 
-<br>
-
 ## Path
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Work</h3>
-      <ul>
-        <li><b>Programming and Game Development Instructor</b><br><sub>SENAI-MG · since 2025</sub></li>
-        <li><b>Math, Physics and Calculus Teacher</b><br><sub>Sinaliza ENEM · since 2023</sub></li>
-        <li><b>AWS Data Engineer</b><br><sub>Compass.UOL · 2024–2025</sub></li>
-        <li><b>Help Desk Technician</b><br><sub>SESI · 2024–2025</sub></li>
-        <li><b>Mathematics Teacher</b><br><sub>SEE-MG · 2023–2024</sub></li>
-      </ul>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Study</h3>
-      <ul>
-        <li><b>Professional M.Sc. in Science and Mathematics Education</b><br><sub>UFU · in progress</sub></li>
-        <li><b>Computer Engineering</b><br><sub>UFU</sub></li>
-        <li><b>Information Technology, IoT track</b><br><sub>UNIVESP</sub></li>
-        <li><b>Data Science and Big Data</b><br><sub>PUC Minas</sub></li>
-        <li><b>Mathematics</b><br><sub>UNIUBE</sub></li>
-      </ul>
-    </td>
-  </tr>
-</table>
+### Work
 
-<br>
+- **Programming and Game Development Instructor** · SENAI-MG · since 2025
+- **Math, Physics and Calculus Teacher** · Sinaliza ENEM · since 2023
+- **AWS Data Engineer** · Compass.UOL · 2024–2025
+- **Help Desk Technician** · SESI · 2024–2025
+- **Mathematics Teacher** · SEE-MG · 2023–2024
+
+### Study
+
+- **Professional M.Sc. in Science and Mathematics Education** · UFU · in progress
+- **Computer Engineering** · UFU
+- **Information Technology, IoT track** · UNIVESP
+- **Data Science and Big Data** · PUC Minas
+- **Mathematics** · UNIUBE
 
 ## Now
 
@@ -160,8 +97,6 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 - **researching** a professional master's at UFU and computer vision for sign language.
 - **building** new content and signs for Exatas Libras.
 - **tinkering** with servers, containers and networks on the homelab.
-
-<br>
 
 <details>
 <summary><b>GitHub activity</b></summary>
@@ -191,12 +126,9 @@ Mais detalhes em **[lucaslopes.engineer](https://lucaslopes.engineer)**.
 
 </details>
 
-<br>
-
 ---
 
 <p align="center">
   <sub><a href="mailto:lucas.dalps@gmail.com">lucas.dalps@gmail.com</a> · <a href="https://www.linkedin.com/in/lucaslopes-ti/">LinkedIn</a> · <a href="https://lucaslopes.engineer">lucaslopes.engineer</a></sub><br>
   <sub>handmade, with code and coffee.</sub>
 </p>
-
