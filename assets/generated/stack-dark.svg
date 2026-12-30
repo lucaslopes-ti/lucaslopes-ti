@@ -21,7 +21,7 @@
 </style></defs>
 <rect width="760" height="290" rx="12" fill="#0b0b0c"/>
 <rect x="0.5" y="0.5" width="759" height="289" rx="11.5" fill="none" stroke="#3a3a3a"/>
-<g fill="none" stroke="#f5f5f5" stroke-width="1.2"><path d="M380 92 V120"/><path d="M436 145 H520"/><path d="M400 170 V180 H527 V190"/><path d="M360 170 V180 H233 V190"/><path d="M332 145 H240"/></g><g class="fade" style="animation-delay:0.20s">
+<style>.m{display:none}@media (max-width:640px){.d{display:none}.m{display:inline}}</style><g class="d"><g fill="none" stroke="#f5f5f5" stroke-width="1.2"><path d="M380 92 V120"/><path d="M428 145 H520"/><path d="M400 170 V180 H527 V190"/><path d="M360 170 V180 H233 V190"/><path d="M332 145 H240"/></g><g class="fade" style="animation-delay:0.20s">
   <rect x="282" y="24" width="196" height="68" fill="#0b0b0c" stroke="#3a3a3a"/>
   <rect x="282" y="24" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
   <text x="466" y="42" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" letter-spacing="0.8" fill="#b3b3b3">01</text>
@@ -55,5 +55,39 @@
   <rect x="332" y="120" width="96" height="50" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1.5"/>
   <rect x="332" y="120" width="5" height="5" fill="#f5f5f5"/>
   <text x="380" y="152" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="22" font-weight="700" fill="#f5f5f5">LL</text>
-</g>
+</g></g><g class="m"><g fill="none" stroke="#f5f5f5" stroke-width="1.2"><path d="M194 94 V105"/><path d="M194 185 V196"/><path d="M566 94 V105"/><path d="M566 185 V196"/></g><g class="fade" style="animation-delay:0.20s">
+  <rect x="14" y="14" width="360" height="80" fill="#0b0b0c" stroke="#3a3a3a"/>
+  <rect x="14" y="14" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
+  <text x="364" y="34" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="0.8" fill="#b3b3b3">01</text>
+  <text x="28" y="52" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#f5f5f5">Data &amp; Cloud</text>
+  <text x="28" y="81" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="25" fill="#b3b3b3">Python · AWS</text>
+</g><g class="fade" style="animation-delay:0.30s">
+  <rect x="386" y="14" width="360" height="80" fill="#0b0b0c" stroke="#3a3a3a"/>
+  <rect x="386" y="14" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
+  <text x="736" y="34" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="0.8" fill="#b3b3b3">02</text>
+  <text x="400" y="52" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#f5f5f5">Web</text>
+  <text x="400" y="81" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="25" fill="#b3b3b3">Vue · Firebase</text>
+</g><g class="fade" style="animation-delay:0.40s">
+  <rect x="14" y="105" width="360" height="80" fill="#0b0b0c" stroke="#3a3a3a"/>
+  <rect x="14" y="105" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
+  <text x="364" y="125" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="0.8" fill="#b3b3b3">03</text>
+  <text x="28" y="143" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#f5f5f5">Languages</text>
+  <text x="28" y="172" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="25" fill="#b3b3b3">C# · Java · C</text>
+</g><g class="fade" style="animation-delay:0.50s">
+  <rect x="386" y="105" width="360" height="80" fill="#0b0b0c" stroke="#3a3a3a"/>
+  <rect x="386" y="105" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
+  <text x="736" y="125" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="0.8" fill="#b3b3b3">04</text>
+  <text x="400" y="143" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#f5f5f5">Hardware</text>
+  <text x="400" y="172" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="25" fill="#b3b3b3">IoT · ESP32 · Linux</text>
+</g><g class="fade" style="animation-delay:0.60s">
+  <rect x="14" y="196" width="360" height="80" fill="#0b0b0c" stroke="#3a3a3a"/>
+  <rect x="14" y="196" width="5" height="5" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1"/>
+  <text x="364" y="216" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" letter-spacing="0.8" fill="#b3b3b3">05</text>
+  <text x="28" y="234" font-family="'DM Sans', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#f5f5f5">Games</text>
+  <text x="28" y="263" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="25" fill="#b3b3b3">Godot · Unity</text>
+</g><g class="fade" style="animation-delay:.1s">
+  <rect x="386" y="196" width="360" height="80" fill="#0b0b0c" stroke="#f5f5f5" stroke-width="1.5"/>
+  <rect x="386" y="196" width="5" height="5" fill="#f5f5f5"/>
+  <text x="566" y="248" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="32" font-weight="700" fill="#f5f5f5">LL</text>
+</g></g>
 </svg>

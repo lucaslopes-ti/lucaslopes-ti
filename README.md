@@ -20,8 +20,14 @@ MG, Brazil · first language: Libras</p>
 ## About
 
 <picture>
+  <source media="(max-width: 640px)" srcset="./assets/generated/spacer.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.png">
   <img align="right" width="40%" alt="Black-and-white halftone portrait of Lucas Lopes smiling, wearing glasses, with a landscape behind him, inside a thin wireframe frame." src="./assets/about-light.png">
+</picture>
+<picture>
+  <source media="(min-width: 641px)" srcset="./assets/generated/spacer.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/about-mobile-dark.svg">
+  <img align="right" width="100%" alt="" src="./assets/generated/about-mobile-light.svg">
 </picture>
 
 I am the son of Deaf parents and grew up between Libras and Portuguese. Today I build products, data pipelines and AI for sign-language accessibility, and I teach STEM and programming.
@@ -61,13 +67,13 @@ I am the son of Deaf parents and grew up between Libras and Portuguese. Today I 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/stats-light.svg">
-  <img alt="GitHub: 3,152 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
+  <img alt="GitHub: 3,158 contributions in the last year, 82 public repositories, 91 followers and 18 stars on public repositories" src="./assets/generated/stats-light.svg" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/activity-light.svg">
-  <img alt="GitHub activity in the last year: 3,152 contributions" src="./assets/generated/activity-light.svg" width="100%">
+  <img alt="GitHub activity in the last year: 3,158 contributions" src="./assets/generated/activity-light.svg" width="100%">
 </picture>
 
 <picture>
